@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html ng-app="studentApp">
+
+<head>
+    <title>Student Management System</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body ng-controller="StudentController">
+
+    <h1>Student Management System</h1>
+
+    <input type="text" ng-model="searchText" placeholder="Search Student">
+
+    <form ng-submit="addStudent()">
+
+        <input type="text" ng-model="student.name" placeholder="Student Name" required>
+
+        <input type="number" ng-model="student.age" placeholder="Age" required>
+
+        <input type="text" ng-model="student.course" placeholder="Course" required>
+
+        <button type="submit">
+            {{editMode ? 'Update Student' : 'Add Student'}}
+        </button>
+
+    </form>
+
+    <h3>Total Students : {{students.length}}</h3>
+
+    <table>
+
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr ng-repeat="s in students | filter:searchText">
+
+            <td>{{s.name}}</td>
+            <td>{{s.age}}</td>
+            <td>{{s.course}}</td>
+
+            <td>
+                <button ng-click="editStudent($index)">Edit</button>
+                <button ng-click="deleteStudent($index)">Delete</button>
+            </td>
+
+        </tr>
+
+    </table>
+
+</body>
+</html>
